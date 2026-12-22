@@ -14,7 +14,7 @@ export function Curriculum() {
     <div className="space-y-8 max-w-4xl mx-auto">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-200 pb-6">
         <div>
-          <h2 className="text-3xl font-bold text-gray-900">Curriculum</h2>
+          <h1 className="text-3xl font-bold text-gray-900">Curriculum</h1>
           <p className="text-gray-500 mt-2 text-lg">Your roadmap to AI fluency in 2026.</p>
         </div>
         
@@ -39,7 +39,7 @@ export function Curriculum() {
               to={`/week/${week.id}`}
               className="group bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg hover:border-indigo-300 transition-all duration-200"
             >
-              <div className="flex items-start gap-4">
+              <div className="flex flex-col sm:flex-row items-start gap-4">
                 <div className={clsx(
                   "flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center font-bold text-xl transition-colors",
                   isWeekComplete ? "bg-green-100 text-green-700" : "bg-indigo-50 text-indigo-700 group-hover:bg-indigo-100"
@@ -47,8 +47,8 @@ export function Curriculum() {
                   {week.id}
                 </div>
                 
-                <div className="flex-1 min-w-0">
-                  <div className="flex justify-between items-start">
+                <div className="flex-1 min-w-0 w-full">
+                  <div className="flex justify-between items-start [&>div]:min-w-0">
                     <div>
                       <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1 block">
                         {week.phase}
@@ -56,9 +56,9 @@ export function Curriculum() {
                       <h3 className="text-xl font-bold text-gray-900 group-hover:text-indigo-700 transition-colors">
                         {week.title}
                       </h3>
-                      <p className="text-gray-600 mt-1 truncate pr-4">{week.description}</p>
+                      <p className="text-gray-600 mt-1">{week.description}</p>
                     </div>
-                    <ChevronRight className="text-gray-300 group-hover:text-indigo-500 transition-transform group-hover:translate-x-1" size={24} />
+                    <ChevronRight className="hidden sm:block text-gray-300 group-hover:text-indigo-500 transition-transform group-hover:translate-x-1" size={24} />
                   </div>
                   
                   {/* Mini Progress Bar */}

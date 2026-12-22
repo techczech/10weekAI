@@ -7,12 +7,12 @@ import { clsx } from 'clsx';
 
 export function WeekPage() {
   const { id } = useParams<{ id: string }>();
-  const weekId = parseInt(id || '0', 10);
+  const weekId = /^(0|[1-9]\d*)$/.test(id || '') ? Number(id) : NaN;
   const week = content.find(w => w.id === weekId);
   const { completedTasks, toggleTask } = useStore();
 
   if (!week) {
-    return <div>Week not found</div>;
+    return <h1>Week not found</h1>;
   }
 
   const prevWeek = content.find(w => w.id === weekId - 1);
@@ -33,11 +33,11 @@ export function WeekPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8 pb-12">
       {/* Navigation Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center gap-2 justify-between">
         <Link to="/curriculum" className="text-gray-500 hover:text-indigo-600 flex items-center gap-2">
            <ArrowLeft size={16} /> Back to Curriculum
         </Link>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {prevWeek && (
             <Link 
               to={`/week/${prevWeek.id}`}
@@ -117,7 +117,7 @@ export function WeekPage() {
                       )}
                       onClick={() => toggleTask(task.id)}
                     >
-                      <button className={clsx("mt-1 transition-colors", isChecked ? "text-green-600" : "text-gray-300 group-hover:text-indigo-400")}>
+                      <button aria-label={task.title} aria-pressed={isChecked} className={clsx("mt-1 transition-colors", isChecked ? "text-green-600" : "text-gray-300 group-hover:text-indigo-400")}>
                         {isChecked ? <CheckSquare size={24} /> : <Square size={24} />}
                       </button>
                       <div>
